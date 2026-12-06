@@ -1,10 +1,11 @@
-# Obras de Construcción — Sistema de administración
+# Supermercados — Sistema de gestión
 
 Proyecto final de **Base de Datos 2026C** (Universidad Rafael Urdaneta).
 
 PostgreSQL alojado en un host + aplicación web con CRUD en todas las tablas y las
-consultas del enunciado.
+cuatro consultas del enunciado.
 
+**Repositorio:** https://github.com/Lejayk/supermercados-db
 **Estado:** planificación. Todavía no hay código. Ver [`docs/PLAN.md`](docs/PLAN.md).
 
 ## Requisitos del profesor
@@ -16,15 +17,17 @@ consultas del enunciado.
 
 ## Dominio
 
-Constructora que administra **proyectos, personal, contratos y recursos**.
-El modelo parte del diagrama ER de Obras de Construcción ya defendido en la materia.
+Cadena de supermercados: **sucursales, inventarios, clientes, empleados y productos**.
+El punto de partida es el diagrama en draw.io heredado de otro grupo; el plan incluye
+un diagnóstico crítico de ese diagrama y el modelo corregido que sí responde las
+consultas.
 
 ## Estructura prevista
 
 ```
 db/           esquema, seed y consultas SQL
 src/          aplicación (Node.js + Express + pg + EJS)
-docs/         plan, modelo físico, guía de defensa
+docs/         plan, diagnóstico, modelo físico y guía de defensa
 ```
 
 ## Equipo
