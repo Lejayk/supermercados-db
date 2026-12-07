@@ -328,6 +328,9 @@ ORDER BY v.total DESC;
 lenguaje, render del lado del servidor sin build y SQL visible para la defensa.
 Alternativa descartada: Flask (menos familiar para el equipo).
 
+La aplicación corre en **local** y se conecta a la base alojada; no se despliega. El
+profesor exige host únicamente para la base de datos.
+
 ### Arquitectura
 
 ```
@@ -384,7 +387,9 @@ Estructura:
 
 ```
 README.md
+CONTRIBUTING.md
 docs/PLAN.md
+docs/BACKLOG.md
 docs/modelo.md          (se completa al implementar)
 docs/defensa.md
 db/01_schema.sql
@@ -437,8 +442,7 @@ los cambios; la app corre con `npm start` y un `.env` propio.
 - [ ] Cuenta de Neon (o Supabase) y cadena de conexión.
 - [ ] Usuarios de GitHub de los compañeros para colaborar.
 - [ ] Confirmar Q1: región = región de la sucursal; producto top = más unidades.
-- [ ] ¿Se despliega también la aplicación o solo la base de datos? (el profesor exige
-      solo la base de datos).
+- [x] Aplicación local; solo la base de datos se aloja (decisión 2026-12-06).
 - [ ] Compras y proveedores quedan fuera de alcance (el enunciado no los pide); se
       declara en la defensa.
 
