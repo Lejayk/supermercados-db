@@ -14,6 +14,8 @@ consultas del enunciado.
   y modelo corregido.
 - [`docs/BACKLOG.md`](docs/BACKLOG.md): tareas y estado.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md): cómo clonar, configurar y enviar cambios.
+- [`docs/modelo-er.drawio`](docs/modelo-er.drawio): diagrama físico editable en draw.io
+  (también hay una vista en [`docs/modelo-er.png`](docs/modelo-er.png)).
 
 ## Qué incluye
 
@@ -28,6 +30,13 @@ consultas del enunciado.
 - **Pantalla de venta** con líneas, totales calculados en PostgreSQL y pago.
 - **Consultas Q1–Q4** con filtros.
 - **Auditoría** visible desde la app.
+
+## Modelo de datos
+
+![Modelo físico de la base de datos](docs/modelo-er.png)
+
+El archivo `.drawio` es la fuente editable; el PNG es la vista para el README y la
+defensa.
 
 ## Cómo correr
 

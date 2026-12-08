@@ -392,6 +392,8 @@ README.md
 CONTRIBUTING.md
 docs/PLAN.md
 docs/BACKLOG.md
+docs/modelo-er.drawio
+docs/modelo-er.png
 docs/modelo.md          (se completa al implementar)
 docs/defensa.md
 db/01_schema.sql
