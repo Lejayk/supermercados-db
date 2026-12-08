@@ -2,55 +2,77 @@
 
 Proyecto final de **Base de Datos 2026C** (Universidad Rafael Urdaneta).
 
-PostgreSQL alojado en un host + aplicación web local con CRUD en todas las tablas y las
-cuatro consultas del enunciado.
+PostgreSQL + aplicación web con CRUD en las 19 tablas, venta con detalle y las cuatro
+consultas del enunciado.
 
 **Repositorio:** https://github.com/Lejayk/supermercados-db
-**Estado:** diseño. Todavía no hay código; el primer trabajo es el esquema SQL.
+**Estado:** MVP funcional en local. Falta conectar la base alojada (Neon) para la entrega.
 
 ## Documentación
 
 - [`docs/PLAN.md`](docs/PLAN.md): requisitos, diagnóstico crítico del diagrama heredado
-  y modelo corregido de 19 tablas.
-- [`docs/BACKLOG.md`](docs/BACKLOG.md): tareas, dependencias y orden de trabajo.
+  y modelo corregido.
+- [`docs/BACKLOG.md`](docs/BACKLOG.md): tareas y estado.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md): cómo clonar, configurar y enviar cambios.
 
-## Requisitos del profesor
+## Qué incluye
 
-1. La base de datos debe estar alojada en un host, no montada localmente.
-2. El programa debe insertar, actualizar y borrar datos en cada tabla.
-3. El programa debe resolver las consultas del proyecto asignado.
-4. Lenguaje de programación libre.
+- Esquema de **19 tablas** con claves, `CHECK`, vistas y comentarios.
+- **Auditoría genérica** con trigger en todas las tablas operativas y `auditoria`
+  append-only.
+- **Inventario** por sucursal y producto, con libro append-only de movimientos y trigger
+  que mantiene el saldo.
+- **Seed determinista**: 8 sucursales, 30 clientes, 25 empleados, 60 productos,
+  500 facturas y ~1.800 líneas.
+- **CRUD genérico** para todas las tablas, con búsqueda y soporte de claves compuestas.
+- **Pantalla de venta** con líneas, totales calculados en PostgreSQL y pago.
+- **Consultas Q1–Q4** con filtros.
+- **Auditoría** visible desde la app.
 
-## Decisión de despliegue
+## Cómo correr
 
-- **Base de datos:** alojada en Neon (PostgreSQL administrado).
-- **Aplicación:** local (`npm start`) conectada a esa base. El profesor solo exige host
-  para la base de datos; desplegar la app queda fuera de alcance.
+Requisitos: Node.js 24+ y PostgreSQL 17 (local o alojado).
 
-## Dominio
-
-Cadena de supermercados: **sucursales, inventarios, clientes, empleados y productos**.
-El punto de partida es el diagrama en draw.io heredado de otro grupo; el plan incluye un
-diagnóstico de por qué no responde las consultas y el modelo que las resuelve.
-
-## Estructura prevista
-
-```
-db/                     esquema, seed y consultas SQL
-src/                    aplicación (Node.js + Express + pg + EJS)
-docs/                   plan, backlog, modelo y defensa
-.github/                plantillas de issues y PR
-CONTRIBUTING.md         guía de colaboración
-.env.example            variables de entorno
+```powershell
+npm install
+Copy-Item .env.example .env
+# completar DATABASE_URL en .env
+npm run db:reset
+npm start
 ```
 
-## Cómo colaborar
+Abrir <http://localhost:3000>. `npm run db:reset` recrea el esquema y carga el seed.
 
-1. Leer [`docs/PLAN.md`](docs/PLAN.md) y [`docs/BACKLOG.md`](docs/BACKLOG.md).
-2. Elegir un issue abierto y comentarlo.
-3. Crear una rama `feat/*`, `fix/*` o `docs/*`.
-4. Abrir un Pull Request con el checklist de la plantilla.
+Prueba rápida de las consultas:
+
+```powershell
+node --env-file-if-exists=.env scripts/test-queries.js
+```
+
+## Estructura
+
+```
+db/
+  01_schema.sql            esquema completo
+  queries/q1..q4.sql       las cuatro consultas
+src/
+  config/tables.js         metadatos del CRUD
+  db/pool.js               pool de PostgreSQL
+  repositories/            SQL de tablas, consultas y ventas
+  routes/                  CRUD, consultas, auditoría y ventas
+  views/                   EJS
+  server.js
+scripts/
+  db-reset.js              esquema + seed
+  seed.js                  datos deterministas
+public/styles.css
+```
+
+## Base de datos alojada
+
+El desarrollo usa un PostgreSQL local. Para la entrega, la base debe estar en un host
+(Neon o Supabase): se cambia solo `DATABASE_URL` y se aplica `npm run db:reset`.
+Las credenciales no se suben al repositorio.
 
 ## Equipo
 

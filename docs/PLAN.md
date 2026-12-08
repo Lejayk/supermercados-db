@@ -2,7 +2,8 @@
 
 ## Sistema de gestión de supermercados
 
-**Estado:** borrador para revisión. No hay código todavía.
+**Estado:** esquema, seed, CRUD, venta y consultas implementados y probados en local
+(2026-12-08). Falta aplicar el esquema en la base alojada (Neon).
 **Repositorio:** https://github.com/Lejayk/supermercados-db
 **Fecha:** 2026-12-06 · **Defensa:** miércoles 2026-12-09
 
@@ -177,10 +178,10 @@ Notas:
 - `horario`: `hora_inicio < hora_fin`; sin solapamientos por empleado y día.
 - `cliente`: documento único por tipo; correo con formato válido.
 - `factura_detalle`: cantidad > 0; precio y tasa se copian del producto al insertar.
-- **Trigger de línea de factura:** al insertar una línea genera un movimiento de venta
-  (salida); al modificarla genera el ajuste; al borrarla genera la devolución. Así el
-  stock nunca queda desincronizado, incluso si se usa el CRUD genérico.
-- **Trigger de movimiento:** actualiza `inventario.stock_actual` y rechaza stock negativo.
+- **Flujo de venta:** la pantalla de venta inserta factura, líneas, pago y movimientos de
+  inventario en una sola transacción. El trigger de movimiento actualiza
+  `inventario.stock_actual` y rechaza stock negativo; `movimiento_inventario` es
+  append-only.
 - **Totales:** vista `v_factura_total` (subtotal + impuesto por factura).
 - **Borrado:** `RESTRICT` en entidades fuertes (sucursal, producto, cliente, empleado,
   factura) y `CASCADE` en dependientes (teléfonos, horarios, detalle, pagos). La app
@@ -206,7 +207,8 @@ Notas:
 Cadena ficticia con nombres venezolanos: 3 regiones, 6 estados, 8 sucursales,
 30 clientes, 25 empleados con horarios, 8 categorías, 60 productos, inventario en todas
 las sucursales, ~500 facturas de 12 meses con 1 a 6 líneas, pagos y movimientos de
-inventario. Seed determinista en SQL (`setseed`), reproducible desde cero.
+inventario. Seed determinista en `scripts/seed.js` (PRNG con semilla fija), reproducible
+desde cero con `npm run db:reset`.
 
 ---
 
@@ -370,7 +372,7 @@ Pasos:
 
 1. Crear el proyecto y la base.
 2. Copiar la cadena de conexión (`DATABASE_URL`, con `sslmode=require`).
-3. Aplicar `db/01_schema.sql` y `db/02_seed.sql` con `psql` o `npm run db:reset`.
+3. Aplicar el esquema y el seed con `npm run db:reset` (usa `pg`, no hace falta `psql`).
 4. Verificar la conexión desde la app y desde otra red.
 5. Compartir las credenciales por canal privado; **nunca** en el repositorio.
 
@@ -393,8 +395,9 @@ docs/BACKLOG.md
 docs/modelo.md          (se completa al implementar)
 docs/defensa.md
 db/01_schema.sql
-db/02_seed.sql
-db/03_queries.sql
+db/queries/q1..q4.sql
+scripts/db-reset.js
+scripts/seed.js
 src/
 .env.example
 .gitignore
@@ -407,14 +410,14 @@ de GitHub).
 
 ---
 
-## 8. Cronograma (domingo 6 → defensa miércoles 9)
+## 8. Estado y cronograma (defensa miércoles 9)
 
-| Día | Entregable |
+| Fecha | Estado |
 |---|---|
-| Dom 6 | Plan aprobado · esquema v1 · seed inicial · cuenta de BD |
-| Lun 7 | App conectada al host · CRUD genérico · pantalla de venta |
-| Mar 8 | Consultas Q1–Q4 · auditoría y triggers · pruebas · README y guía de defensa · ensayo |
-| Mié 9 | Defensa (buffer la mañana) |
+| Dom 6 | Plan, repositorio y esquema v1 |
+| Lun 7 | Seed, consultas y base de la app |
+| Mar 8 | CRUD, venta, auditoría y pruebas locales |
+| Mié 9 | Conectar Neon y defensa |
 
 Criterios de aceptación: el esquema carga limpio en el host; cada tabla se puede
 listar/crear/editar/borrar; las 4 consultas devuelven datos reales; la auditoría muestra
@@ -441,7 +444,7 @@ los cambios; la app corre con `npm start` y un `.env` propio.
 
 - [ ] Cuenta de Neon (o Supabase) y cadena de conexión.
 - [ ] Usuarios de GitHub de los compañeros para colaborar.
-- [ ] Confirmar Q1: región = región de la sucursal; producto top = más unidades.
+- [x] Q1 confirmada: región de la sucursal; producto top por unidades.
 - [x] Aplicación local; solo la base de datos se aloja (decisión 2026-12-06).
 - [ ] Compras y proveedores quedan fuera de alcance (el enunciado no los pide); se
       declara en la defensa.

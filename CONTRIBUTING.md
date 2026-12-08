@@ -5,18 +5,17 @@ https://github.com/Lejayk/supermercados-db
 
 ## Estado actual
 
-Fase de diseño. El plan y el diagnóstico están en [`docs/PLAN.md`](docs/PLAN.md).
-Todavía no hay aplicación: el primer trabajo es el esquema SQL.
-El backlog con las tareas y sus dependencias está en [`docs/BACKLOG.md`](docs/BACKLOG.md)
-y cada tarea tiene su issue en GitHub.
+MVP funcional en local: esquema, seed, CRUD de las 19 tablas, venta con detalle y las
+cuatro consultas. Falta conectar la base alojada (Neon) y cerrar la guía de defensa.
+El plan está en [`docs/PLAN.md`](docs/PLAN.md); las tareas y su estado, en
+[`docs/BACKLOG.md`](docs/BACKLOG.md).
 
 ## Requisitos
 
 - Git.
-- Node.js 24 o superior (para la aplicación).
-- `psql` o el editor SQL de Neon para aplicar el esquema.
-- La cadena de conexión de la base alojada. Se comparte por canal privado; **no va al
-  repositorio**.
+- Node.js 24 o superior.
+- PostgreSQL 17, local o alojado (Neon o Supabase).
+- La cadena de conexión. Se comparte por canal privado; **no va al repositorio**.
 
 ## Cómo tomar una tarea
 
@@ -47,8 +46,6 @@ Un PR = una tarea. Si el cambio crece, se parte.
 
 ## Puesta en marcha
 
-### Base de datos (disponible ya)
-
 1. Clonar el repositorio:
 
    ```powershell
@@ -56,32 +53,41 @@ Un PR = una tarea. Si el cambio crece, se parte.
    cd supermercados-db
    ```
 
-2. Copiar las variables de entorno:
+2. Instalar dependencias:
+
+   ```powershell
+   npm install
+   ```
+
+3. Copiar las variables de entorno:
 
    ```powershell
    Copy-Item .env.example .env
    ```
 
-3. Completar `DATABASE_URL` en `.env` con la cadena de Neon (con `sslmode=require`).
+4. Completar `DATABASE_URL` en `.env` (local o Neon, con `sslmode=require` si aplica).
 
-4. Aplicar el esquema y el seed cuando existan (`db/01_schema.sql`, `db/02_seed.sql`):
+5. Recrear el esquema y cargar el seed:
 
    ```powershell
-   psql $env:DATABASE_URL -f db/01_schema.sql
-   psql $env:DATABASE_URL -f db/02_seed.sql
+   npm run db:reset
    ```
 
-   En bash/WSL: `psql "$DATABASE_URL" -f db/01_schema.sql`.
+   El comando ejecuta `db/01_schema.sql` y `scripts/seed.js`; no hace falta `psql`.
 
-### Aplicación (cuando esté el esqueleto, issue #4)
+6. Levantar la aplicación:
+
+   ```powershell
+   npm start
+   ```
+
+   Queda en <http://localhost:3000> conectada a la base configurada.
+
+Para probar las consultas sin abrir el navegador:
 
 ```powershell
-npm install
-npm run db:reset
-npm start
+node --env-file-if-exists=.env scripts/test-queries.js
 ```
-
-La app corre en local (`http://localhost:3000`) y se conecta a la base alojada.
 
 ## Convenciones
 
