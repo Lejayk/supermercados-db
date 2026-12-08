@@ -363,12 +363,13 @@ src/
 
 ## 6. Base de datos alojada
 
-Opciones: **Neon** (recomendada), Supabase (alternativa), Railway/Aiven.
+**Estado: cumplido.** La base de la entrega está en **Neon** (PostgreSQL 18.7, AWS US
+East 1). Se ejecutaron `npm run db:reset` y `npm run db:verify`; `/health` devuelve
+`dbHost`. El PostgreSQL 17 local quedó como entorno de desarrollo.
 
-Recomendación: **Neon** por ser PostgreSQL administrado con cadena de conexión directa
-y SSL. Verificar cuotas del plan gratuito al crear la cuenta.
+Opciones evaluadas: **Neon** (elegida), Supabase, Railway/Aiven.
 
-Pasos:
+Pasos de referencia:
 
 1. Crear el proyecto y la base.
 2. Copiar la cadena de conexión (`DATABASE_URL`, con `sslmode=require`).
@@ -449,7 +450,7 @@ los cambios; la app corre con `npm start` y un `.env` propio.
 
 ## 10. Decisiones abiertas
 
-- [ ] Cuenta de Neon (o Supabase) y cadena de conexión.
+- [x] Cuenta de Neon y base alojada; cadena verificada con `db:reset`.
 - [ ] Usuarios de GitHub de los compañeros para colaborar.
 - [x] Q1 confirmada: región de la sucursal; producto top por unidades.
 - [x] Aplicación local; solo la base de datos se aloja (decisión 2026-12-06).

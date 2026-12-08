@@ -8,7 +8,7 @@ Sistema de gestión de supermercados · Base de Datos 2026C · Universidad Rafae
 > la consulta más difícil (Q1). Además abres la defensa y cierras con las mejoras.
 >
 > **Qué te tienes que aprender.** El mapa de las 19 tablas, las 5 tablas que explicas a
-> fondo, los 3 triggers, Q1 y los pasos para dejar la base en Neon.
+> fondo, los 3 triggers, Q1 y cómo se dejó la base alojada en Neon.
 >
 > **Lo que no puedes olvidar:**
 > - El diagrama heredado **no alcanzaba**: no tenía detalle de factura, ni inventario por
@@ -29,7 +29,7 @@ El caso es una cadena de supermercados. El profesor pidió una base **alojada**,
 cada tabla y cuatro consultas. Partimos de un draw.io heredado que era un boceto: lo
 auditamos, encontramos que no respondía ninguna consulta y rediseñamos el núcleo.
 Construimos 19 tablas, un seed de 500 facturas, una app local en Node/Express/EJS y un
-diagrama en draw.io. La app corre en local; la base va en Neon.
+diagrama en draw.io. La app corre en local; la base está alojada en Neon.
 
 **Tu narrativa de apertura (30 segundos):**
 
@@ -278,18 +278,18 @@ necesita la fila completa; para eso sirve `ROW_NUMBER`.
 
 ## 6. Hosting: el requisito 1
 
-**Estado:** la app de desarrollo usa PostgreSQL 17 local (Docker). Para la entrega hay que
-crear el proyecto en **Neon** y cambiar `DATABASE_URL`.
+**Estado:** la base está alojada en **Neon** (PostgreSQL 18.7, AWS US East 1). La app
+local se conecta por `DATABASE_URL`; el PostgreSQL 17 local quedó como entorno de
+desarrollo.
 
-**Pasos:**
+**Cómo se dejó lista:**
 
-1. Crear el proyecto y la base en Neon.
-2. Copiar la cadena de conexión directa con `sslmode=require`.
-3. Ponerla en `.env` (no se commitea).
-4. `npm run db:reset` para aplicar `db/01_schema.sql` y el seed.
-5. `npm start`; abrir `/health`.
-6. Verificar el host: `DATABASE_URL` no dice `localhost`; en el panel de Neon se ve la
-   base y las tablas.
+1. Se creó el proyecto y la base en Neon.
+2. Se copió la cadena de conexión directa con `sslmode=require`.
+3. Se guardó en `.env` (no se commitea).
+4. Se ejecutó `npm run db:reset` para aplicar `db/01_schema.sql` y el seed.
+5. `npm start`; `/health` devuelve `dbHost`.
+6. Se verificó que el host no es `localhost`; en el panel de Neon se ven las tablas.
 
 **Cómo probar que no es local:**
 
@@ -300,8 +300,9 @@ SELECT current_database(), inet_server_addr(), version();
 En Neon, `inet_server_addr()` no es la IP de tu máquina y la base aparece en el panel.
 También se puede mostrar el host de la cadena sin mostrar la clave.
 
-**Si Neon no está listo:** no digas que la base está alojada. Es el único requisito que
-puede quedar en deuda; se resuelve antes de la defensa.
+**Plan B:** si Neon o internet fallan durante la defensa, se muestra el PostgreSQL local
+y las capturas; no se dice que la base local es la alojada. La base de la entrega es la
+de Neon.
 
 ---
 
@@ -397,7 +398,7 @@ migración de tipo para agregar un valor. Para estados cortos, `CHECK` alcanza.
 
 **Respuesta:** tres cosas: la auditoría y los movimientos son append-only (decisión de
 integridad, no olvido); si se edita una línea de factura por el CRUD genérico el stock no
-se ajusta (falta un trigger de detalle); y no hay login. La base está lista para Neon,
+se ajusta (falta un trigger de detalle); y no hay login. La base está alojada en Neon,
 pero la app no se despliega. Todo tiene una corrección clara.
 
 ### 16. ¿Cómo se prueba que la base está alojada?
@@ -414,7 +415,7 @@ no se afirma lo contrario.
 2. Abrir Q1, elegir una región y mostrar cliente + producto top.
 3. Abrir Auditoría y filtrar por `movimiento_inventario`; abrir un JSON antes/después.
 4. Mostrar el diagrama y ubicar `inventario`, `factura_detalle` y `auditoria`.
-5. Mostrar el host de Neon y `/health`.
+5. Abrir `/health` y mostrar `dbHost`; después, el panel de Neon (sin la clave).
 6. Pasar a Landaeta: “Ahora Landaeta les muestra la venta completa”.
 
 **Frase de cierre:**

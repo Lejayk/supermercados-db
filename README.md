@@ -2,11 +2,11 @@
 
 Proyecto final de **Base de Datos 2026C** (Universidad Rafael Urdaneta).
 
-PostgreSQL + aplicación web con CRUD en las 19 tablas, venta con detalle y las cuatro
-consultas del enunciado.
+PostgreSQL alojado en Neon + aplicación web con CRUD en las 19 tablas, venta con detalle
+y las cuatro consultas del enunciado.
 
 **Repositorio:** https://github.com/Lejayk/supermercados-db
-**Estado:** MVP funcional en local. Falta conectar la base alojada (Neon) para la entrega.
+**Estado:** MVP funcional; base alojada en Neon (PostgreSQL 18.7) y aplicación local.
 
 ## Documentación
 
@@ -42,7 +42,8 @@ defensa.
 
 ## Cómo correr
 
-Requisitos: Node.js 24+ y PostgreSQL 17 (local o alojado).
+Requisitos: Node.js 24+ y PostgreSQL (Neon 18.7 para la entrega; 17 en el entorno local
+de desarrollo).
 
 ```powershell
 npm install
@@ -54,11 +55,15 @@ npm start
 
 Abrir <http://localhost:3000>. `npm run db:reset` recrea el esquema y carga el seed.
 
-Prueba rápida de las consultas:
+Prueba rápida de las consultas y del hosting:
 
 ```powershell
 node --env-file-if-exists=.env scripts/test-queries.js
+npm run db:verify
 ```
+
+`db:verify` muestra el host configurado, la versión de PostgreSQL y los conteos de la
+base; no imprime la clave.
 
 ## Estructura
 
@@ -81,9 +86,14 @@ public/styles.css
 
 ## Base de datos alojada
 
-El desarrollo usa un PostgreSQL local. Para la entrega, la base debe estar en un host
-(Neon o Supabase): se cambia solo `DATABASE_URL` y se aplica `npm run db:reset`.
-Las credenciales no se suben al repositorio.
+La base de la entrega está en **Neon** (PostgreSQL 18.7), en la región AWS US East 1.
+La aplicación corre en local y se conecta por `DATABASE_URL`; el host se puede ver en
+`/health`, que devuelve `dbHost` sin exponer la clave. Las credenciales viven en `.env`
+y no se suben al repositorio.
+
+El PostgreSQL 17 local quedó como entorno de desarrollo. El esquema y el seed son los
+mismos; `npm run db:reset` se puede apuntar a cualquiera de los dos cambiando
+`DATABASE_URL`.
 
 ## Equipo
 

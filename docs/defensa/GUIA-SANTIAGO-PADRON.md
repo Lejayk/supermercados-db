@@ -270,9 +270,9 @@ completas.
 
 ### 13. ¿Cómo se cierra la defensa?
 
-**Respuesta:** “El resultado es una base de 19 tablas que responde las cuatro consultas,
-con venta transaccional, stock por sucursal y auditoría de cada cambio. Lo que falta es
-anulación, login y despliegue de la app; la base ya está lista para Neon.”
+**Respuesta:** “El resultado es una base de 19 tablas alojada en Neon que responde las
+cuatro consultas, con venta transaccional, stock por sucursal y auditoría de cada cambio.
+Lo que falta es anulación, login y despliegue de la app.”
 
 ---
 

@@ -5,8 +5,9 @@ https://github.com/Lejayk/supermercados-db
 
 ## Estado actual
 
-MVP funcional en local: esquema, seed, CRUD de las 19 tablas, venta con detalle y las
-cuatro consultas. Falta conectar la base alojada (Neon) y cerrar la guía de defensa.
+MVP funcional: esquema, seed, CRUD de las 19 tablas, venta con detalle y las cuatro
+consultas. La base está alojada en Neon y la app corre en local. La guía de defensa está
+en `docs/defensa/`.
 El plan está en [`docs/PLAN.md`](docs/PLAN.md); las tareas y su estado, en
 [`docs/BACKLOG.md`](docs/BACKLOG.md).
 
@@ -14,7 +15,7 @@ El plan está en [`docs/PLAN.md`](docs/PLAN.md); las tareas y su estado, en
 
 - Git.
 - Node.js 24 o superior.
-- PostgreSQL 17, local o alojado (Neon o Supabase).
+- PostgreSQL: Neon 18.7 para la entrega; 17 local para desarrollo.
 - La cadena de conexión. Se comparte por canal privado; **no va al repositorio**.
 
 ## Cómo tomar una tarea

@@ -15,10 +15,9 @@
 > construimos la aplicación alrededor de ese modelo. El diagrama heredado fue el punto de
 > partida, no el resultado.
 >
-> **Bloqueante antes de la defensa.** El profesor exige que la base esté **alojada**, no
-> local. El código ya está listo para Neon: hay que crear el proyecto, cambiar
-> `DATABASE_URL` y correr `npm run db:reset`. Si eso no está hecho, el requisito 1 queda
-> en deuda. No se debe decir que está alojada si no lo está.
+> **Requisito 1 cumplido.** La base está alojada en **Neon** (PostgreSQL 18.7, AWS US
+> East 1). La aplicación corre en local y se conecta por `DATABASE_URL`; `/health` muestra
+> `dbHost` sin exponer la clave. El PostgreSQL 17 local quedó como entorno de desarrollo.
 
 ---
 
@@ -54,8 +53,7 @@ productos**. El profesor pidió una aplicación conectada a la base, con tres co
 - **4 consultas** con filtros y SQL visible en `db/queries/`.
 - **1 pantalla de venta** transaccional.
 - **1 diagrama** físico en draw.io, con vista PNG.
-- Aplicación **local**; base **preparada para Neon** (pendiente de cargar si todavía no
-  está creada).
+- Aplicación **local**; base **alojada en Neon** (PostgreSQL 18.7).
 
 **Tablas por grupo lógico:**
 
@@ -306,7 +304,8 @@ pregunta.
 7. **Q4:** mostrar el ranking de sucursales actualizado.
 8. **Q1:** elegir una región y mostrar clientes + producto top.
 9. **Diagrama:** abrir `docs/modelo-er.png` y ubicar las tablas de cada bloque.
-10. **Hosting:** mostrar el host de `DATABASE_URL` y el panel de Neon (no la clave).
+10. **Hosting:** abrir `/health` y mostrar `dbHost`; después, el panel de Neon (sin la
+    clave).
 
 **No reiniciar la base en vivo.** Tener un respaldo o una base de demo ya cargada.
 
@@ -314,16 +313,15 @@ pregunta.
 
 ## 10. Checklist antes de la defensa
 
-- [ ] Proyecto creado en Neon y `DATABASE_URL` con SSL en `.env` (no commitear).
-- [ ] `npm run db:reset` ejecutado contra Neon.
-- [ ] `npm start` y `/health` en verde.
-- [ ] Recorrido por las 17 tablas operativas: listar, crear, editar, borrar un registro
-      de prueba.
-- [ ] Q1–Q4 con datos.
-- [ ] Una venta completa, con stock y auditoría.
-- [ ] `docs/modelo-er.png` y `.drawio` abiertos y probados.
+- [x] Proyecto creado en Neon y `DATABASE_URL` con SSL en `.env` (no commitear).
+- [x] `npm run db:reset` ejecutado contra Neon (500 facturas, 1.777 líneas).
+- [x] `npm start` y `/health` en verde; `dbHost` apunta a Neon.
+- [x] CRUD validado: recorrido en local y alta/edición/borrado de una región en Neon.
+- [x] Q1–Q4 con datos.
+- [x] Una venta completa, con stock y auditoría.
+- [x] `docs/modelo-er.png` y `.drawio` abiertos y probados.
 - [ ] Capturas de respaldo de Inicio, Q1–Q4, venta, auditoría y diagrama.
-- [ ] Repositorio limpio y pusheado.
+- [x] Repositorio limpio y pusheado.
 - [ ] Cada integrante leyó su guía y practicó sus preguntas.
 - [ ] Ensayo cronometrado con el orden del guion.
 - [ ] Notebook/cargador, internet y plan B.
@@ -352,8 +350,8 @@ pregunta.
    explican.
 4. **No decir que el diagrama heredado era “basura”.** Decir que “no alcanzaba para las
    consultas” y que se corrigió.
-5. **No prometer lo que no está.** La app es local; la base es la que está alojada (o se
-   está alojando). No hay login ni compras.
+5. **No prometer lo que no está.** La app es local; la base está alojada en Neon. No hay
+   login ni compras.
 6. **Mostrar, no contar.** Cada afirmación se apoya en una pantalla, una tabla o una
    consulta.
 
