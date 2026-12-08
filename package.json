@@ -1,0 +1,21 @@
+{
+  "name": "supermercados-db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sistema de gestión de supermercados — Base de Datos 2026C",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "dev": "node --watch --env-file-if-exists=.env src/server.js",
+    "db:reset": "node --env-file-if-exists=.env scripts/db-reset.js",
+    "db:seed": "node --env-file-if-exists=.env scripts/seed.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  }
+}
