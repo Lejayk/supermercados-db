@@ -2,6 +2,16 @@
   </div>
 
   <script>
+    const menuToggle = document.querySelector('[data-menu-toggle]');
+
+    if (menuToggle) {
+      menuToggle.addEventListener('click', () => {
+        const sidebar = document.querySelector('.sidebar');
+        const open = sidebar.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(open));
+      });
+    }
+
     document.querySelectorAll('form[data-confirm]').forEach((form) => {
       form.addEventListener('submit', (event) => {
         if (!window.confirm(form.dataset.confirm)) {

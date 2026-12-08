@@ -524,6 +524,13 @@ export async function seed(client) {
     }
   }
 
+  // Dejar algunos productos por debajo del mínimo para demostrar la alerta de Q2.
+  await client.query(`
+    UPDATE inventario
+       SET stock_minimo = stock_actual + 15 + (id_producto % 10)
+     WHERE (id_sucursal * 31 + id_producto) % 13 = 0
+  `);
+
   const { rows: counts } = await client.query(`
     SELECT
       (SELECT count(*) FROM sucursal) AS sucursales,

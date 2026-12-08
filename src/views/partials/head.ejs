@@ -17,7 +17,11 @@
         </span>
       </a>
 
-      <nav class="nav">
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="main-nav">
+        Menú
+      </button>
+
+      <nav class="nav" id="main-nav">
         <a class="nav-link <%= currentPath === '/' ? 'active' : '' %>" href="/">Inicio</a>
 
         <% groups.forEach((group) => { %>
@@ -48,7 +52,9 @@
     <main class="main">
       <header class="topbar">
         <h1><%= title %></h1>
-        <a class="btn primary" href="/ventas/nueva">+ Nueva venta</a>
+        <% if (currentPath !== '/ventas/nueva') { %>
+          <a class="btn primary" href="/ventas/nueva">+ Nueva venta</a>
+        <% } %>
       </header>
 
       <% if (typeof message !== 'undefined' && message) { %>
