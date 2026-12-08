@@ -394,8 +394,13 @@ docs/PLAN.md
 docs/BACKLOG.md
 docs/modelo-er.drawio
 docs/modelo-er.png
+docs/defensa/GUIA-GENERAL.md
+docs/defensa/GUIA-LEANDRO-JAY.md
+docs/defensa/GUIA-SANTIAGO-LANDAETA.md
+docs/defensa/GUIA-MIGUEL-LUZARDO.md
+docs/defensa/GUIA-NEILTO-GANDHI.md
+docs/defensa/GUIA-SANTIAGO-PADRON.md
 docs/modelo.md          (se completa al implementar)
-docs/defensa.md
 db/01_schema.sql
 db/queries/q1..q4.sql
 scripts/db-reset.js

@@ -14,7 +14,7 @@ https://github.com/Lejayk/supermercados-db/issues
 | [#5](https://github.com/Lejayk/supermercados-db/issues/5) | CRUD por metadatos para las 19 tablas | #1, #4 | `src/config/tables.js` y vistas | Hecho |
 | [#6](https://github.com/Lejayk/supermercados-db/issues/6) | Pantalla de venta con líneas y totales | #1, #4, #5 | Factura con detalle | Hecho |
 | [#7](https://github.com/Lejayk/supermercados-db/issues/7) | Consultas Q1–Q4 con filtros | #1, #2 | `db/queries/*.sql` y pantallas | Hecho |
-| [#8](https://github.com/Lejayk/supermercados-db/issues/8) | Modelo físico y guía de defensa | #1 | `docs/modelo.md`, `docs/defensa.md` | Pendiente |
+| [#8](https://github.com/Lejayk/supermercados-db/issues/8) | Modelo físico y guía de defensa | #1 | `docs/modelo-er.*`, `docs/defensa/` | Hecho |
 | [#9](https://github.com/Lejayk/supermercados-db/issues/9) | Neon y conexión verificada | — | `DATABASE_URL` funcionando | Pendiente |
 | [#10](https://github.com/Lejayk/supermercados-db/issues/10) | Pruebas de aceptación y ensayo | Todo | Checklist y ensayo | Pendiente |
 

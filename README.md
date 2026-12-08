@@ -16,6 +16,8 @@ consultas del enunciado.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md): cómo clonar, configurar y enviar cambios.
 - [`docs/modelo-er.drawio`](docs/modelo-er.drawio): diagrama físico editable en draw.io
   (también hay una vista en [`docs/modelo-er.png`](docs/modelo-er.png)).
+- [`docs/defensa/GUIA-GENERAL.md`](docs/defensa/GUIA-GENERAL.md): reparto, guion y
+  preguntas de la defensa; cada integrante tiene su guía individual en `docs/defensa/`.
 
 ## Qué incluye
 
@@ -85,4 +87,8 @@ Las credenciales no se suben al repositorio.
 
 ## Equipo
 
-Por confirmar.
+- Leandro Jay
+- Santiago Landaeta
+- Miguel Luzardo
+- Neilto Gandhi
+- Santiago Padrón
