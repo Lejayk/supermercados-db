@@ -1,0 +1,159 @@
+<%- include('../partials/head') %>
+
+<%
+  const oldProducts = old ? (Array.isArray(old.producto) ? old.producto : [old.producto]) : [];
+  const oldQuantities = old ? (Array.isArray(old.cantidad) ? old.cantidad : [old.cantidad]) : [];
+  const isSelected = (value, current) => String(value) === String(current ?? '');
+%>
+
+<p class="query-intro">
+  La venta se guarda en una sola transacción: factura, líneas, movimiento de inventario
+  y pago. El precio y el IVA se toman de la base, no del formulario.
+</p>
+
+<form method="post" action="/ventas" class="card">
+  <div class="form-grid">
+    <label class="field">
+      <span class="field-label">Sucursal *</span>
+      <select name="id_sucursal" required>
+        <option value="">—</option>
+        <% options.branches.forEach((branch) => { %>
+          <option value="<%= branch.id %>" <%= isSelected(branch.id, old?.id_sucursal) ? 'selected' : '' %>>
+            <%= branch.codigo %> · <%= branch.nombre %>
+          </option>
+        <% }) %>
+      </select>
+    </label>
+
+    <label class="field">
+      <span class="field-label">Cliente *</span>
+      <select name="id_cliente" required>
+        <option value="">—</option>
+        <% options.clients.forEach((client) => { %>
+          <option value="<%= client.id %>" <%= isSelected(client.id, old?.id_cliente) ? 'selected' : '' %>>
+            <%= client.nombre %> (<%= client.tipo_documento %>-<%= client.documento %>)
+          </option>
+        <% }) %>
+      </select>
+    </label>
+
+    <label class="field">
+      <span class="field-label">Empleado que factura *</span>
+      <select name="id_empleado" required>
+        <option value="">—</option>
+        <% options.employees.forEach((employee) => { %>
+          <option value="<%= employee.id %>" <%= isSelected(employee.id, old?.id_empleado) ? 'selected' : '' %>>
+            <%= employee.nombre %> · <%= employee.sucursal %> (<%= employee.cargo %>)
+          </option>
+        <% }) %>
+      </select>
+    </label>
+
+    <label class="field">
+      <span class="field-label">Método de pago *</span>
+      <select name="id_metodo_pago" required>
+        <option value="">—</option>
+        <% options.methods.forEach((method) => { %>
+          <option value="<%= method.id %>" <%= isSelected(method.id, old?.id_metodo_pago) ? 'selected' : '' %>>
+            <%= method.nombre %>
+          </option>
+        <% }) %>
+      </select>
+    </label>
+  </div>
+
+  <div class="table-wrap" style="border-top: 1px solid var(--line)">
+    <table id="lineas">
+      <thead>
+        <tr>
+          <th style="width: 60%">Producto</th>
+          <th style="width: 15%">Cantidad</th>
+          <th style="width: 25%">Subtotal estimado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% for (let i = 0; i < 6; i += 1) { %>
+          <tr>
+            <td>
+              <select name="producto" style="width:100%">
+                <option value="">—</option>
+                <% options.products.forEach((product) => { %>
+                  <option
+                    value="<%= product.id %>"
+                    data-precio="<%= product.precio_unitario %>"
+                    data-tasa="<%= product.tasa %>"
+                    <%= isSelected(product.id, oldProducts[i]) ? 'selected' : '' %>
+                  >
+                    <%= product.nombre %> — $<%= formatNumber(product.precio_unitario) %> (IVA <%= product.tasa %>%)
+                  </option>
+                <% }) %>
+              </select>
+            </td>
+            <td>
+              <input
+                type="number"
+                name="cantidad"
+                min="1"
+                step="1"
+                value="<%= oldQuantities[i] ?? '' %>"
+                style="width:100%"
+              >
+            </td>
+            <td class="linea-total muted">—</td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="form-actions" style="justify-content: space-between">
+    <div>
+      Total estimado: <strong id="total-preview">0,00</strong>
+      <span class="muted">(el total final lo calcula PostgreSQL)</span>
+    </div>
+    <div style="display:flex; gap:8px">
+      <a class="btn" href="/factura">Cancelar</a>
+      <button class="btn primary" type="submit">Registrar venta</button>
+    </div>
+  </div>
+</form>
+
+<script>
+  const rows = Array.from(document.querySelectorAll('#lineas tbody tr'));
+
+  function money(value) {
+    return Number(value).toLocaleString('es-VE', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+  }
+
+  function recalc() {
+    let total = 0;
+    rows.forEach((row) => {
+      const select = row.querySelector('select');
+      const quantity = Number(row.querySelector('input').value);
+      const cell = row.querySelector('.linea-total');
+      if (!select.value || !quantity || quantity <= 0) {
+        cell.textContent = '—';
+        return;
+      }
+      const option = select.selectedOptions[0];
+      const price = Number(option.dataset.precio);
+      const tax = Number(option.dataset.tasa);
+      const line = quantity * price * (1 + tax / 100);
+      cell.textContent = money(line);
+      total += line;
+    });
+    document.getElementById('total-preview').textContent = money(total);
+  }
+
+  rows.forEach((row) => {
+    row.querySelector('select').addEventListener('change', recalc);
+    row.querySelector('input').addEventListener('input', recalc);
+  });
+
+  recalc();
+</script>
+
+<%- include('../partials/foot') %>

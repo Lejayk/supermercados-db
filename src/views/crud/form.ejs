@@ -1,0 +1,24 @@
+<%- include('../partials/head') %>
+
+<div class="card form-card">
+  <form method="post" action="/<%= table %><%= isEdit ? '/editar' : '' %>">
+    <% if (isEdit) { %>
+      <% pkValues.forEach((value, index) => { %>
+        <input type="hidden" name="k<%= index + 1 %>" value="<%= value %>">
+      <% }) %>
+    <% } %>
+
+    <div class="form-grid">
+      <% formColumns(meta).forEach(([name, column]) => { %>
+        <%- include('field', { name, column, value: row[name], fkOptions }) %>
+      <% }) %>
+    </div>
+
+    <div class="form-actions">
+      <a class="btn" href="/<%= table %>">Cancelar</a>
+      <button class="btn primary" type="submit">Guardar</button>
+    </div>
+  </form>
+</div>
+
+<%- include('../partials/foot') %>

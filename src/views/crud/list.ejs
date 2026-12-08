@@ -1,0 +1,65 @@
+<%- include('../partials/head') %>
+
+<% const columns = listColumns(meta); %>
+
+<section class="toolbar">
+  <form method="get" class="search">
+    <input type="search" name="q" value="<%= search %>" placeholder="Buscar en <%= meta.label.toLowerCase() %>...">
+    <button class="btn" type="submit">Buscar</button>
+    <% if (search) { %>
+      <a class="btn" href="/<%= table %>">Limpiar</a>
+    <% } %>
+  </form>
+
+  <% if (meta.canCreate !== false) { %>
+    <a class="btn primary" href="/<%= table %>/nuevo">+ <%= meta.singular %></a>
+  <% } %>
+</section>
+
+<div class="card table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <% columns.forEach(([, column]) => { %>
+          <th><%= column.label %></th>
+        <% }) %>
+        <% if (meta.canEdit !== false || meta.canDelete !== false) { %>
+          <th>Acciones</th>
+        <% } %>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (!rows.length) { %>
+        <tr>
+          <td class="empty" colspan="<%= columns.length + (meta.canEdit !== false || meta.canDelete !== false ? 1 : 0) %>">
+            No hay registros<%= search ? ' para esa búsqueda' : '' %>.
+          </td>
+        </tr>
+      <% } %>
+      <% rows.forEach((row) => { %>
+        <tr>
+          <% columns.forEach(([name, column]) => { %>
+            <td data-label="<%= column.label %>"><%= displayValue(row[name], column, fkMaps) %></td>
+          <% }) %>
+          <% if (meta.canEdit !== false || meta.canDelete !== false) { %>
+            <td class="actions">
+              <% if (meta.canEdit !== false) { %>
+                <a class="btn small" href="/<%= table %>/editar?<%= pkQuery(row, meta) %>">Editar</a>
+              <% } %>
+              <% if (meta.canDelete !== false) { %>
+                <form method="post" action="/<%= table %>/eliminar" data-confirm="¿Eliminar este registro?">
+                  <% meta.pk.forEach((column, index) => { %>
+                    <input type="hidden" name="k<%= index + 1 %>" value="<%= row[column] %>">
+                  <% }) %>
+                  <button class="btn small danger" type="submit">Eliminar</button>
+                </form>
+              <% } %>
+            </td>
+          <% } %>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>

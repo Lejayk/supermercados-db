@@ -1,0 +1,58 @@
+<%- include('../partials/head') %>
+
+<p class="query-intro">
+  <strong>Q2.</strong> Inventario de una sucursal, con stock actual, stock mínimo,
+  ubicación y alerta de reposición.
+</p>
+
+<form method="get" class="query-head">
+  <label class="field">
+    <span class="field-label">Sucursal</span>
+    <select name="sucursal" onchange="this.form.submit()">
+      <% sucursales.forEach((sucursal) => { %>
+        <option value="<%= sucursal.id %>" <%= Number(sucursal.id) === selected ? 'selected' : '' %>>
+          <%= sucursal.codigo %> · <%= sucursal.nombre %>
+        </option>
+      <% }) %>
+    </select>
+  </label>
+  <button class="btn" type="submit">Actualizar</button>
+</form>
+
+<div class="card table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Código</th>
+        <th>Producto</th>
+        <th>Categoría</th>
+        <th>Stock</th>
+        <th>Mínimo</th>
+        <th>Ubicación</th>
+        <th>Valor</th>
+        <th>Alerta</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (!rows.length) { %>
+        <tr><td class="empty" colspan="8">No hay inventario para esa sucursal.</td></tr>
+      <% } %>
+      <% rows.forEach((row) => { %>
+        <tr>
+          <td><%= row.codigo_barras %></td>
+          <td><%= row.nombre %></td>
+          <td><%= row.categoria %></td>
+          <td><%= row.stock_actual %></td>
+          <td><%= row.stock_minimo %></td>
+          <td><%= row.ubicacion ?? '—' %></td>
+          <td><%= formatNumber(row.valor_stock) %></td>
+          <td>
+            <span class="pill <%= row.alerta === 'REPONER' ? 'warn' : '' %>"><%= row.alerta %></span>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>

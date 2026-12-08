@@ -1,0 +1,53 @@
+<%- include('../partials/head') %>
+
+<p class="query-intro">
+  <strong>Q1.</strong> Clientes con más compras realizadas en una región, con el producto
+  que más han comprado (por unidades). La región se toma de la sucursal donde se emitió
+  la factura.
+</p>
+
+<form method="get" class="query-head">
+  <label class="field">
+    <span class="field-label">Región</span>
+    <select name="region" onchange="this.form.submit()">
+      <% regions.forEach((region) => { %>
+        <option value="<%= region.id %>" <%= Number(region.id) === selected ? 'selected' : '' %>>
+          <%= region.nombre %>
+        </option>
+      <% }) %>
+    </select>
+  </label>
+  <button class="btn" type="submit">Actualizar</button>
+</form>
+
+<div class="card table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Cliente</th>
+        <th>Documento</th>
+        <th>Compras</th>
+        <th>Producto top</th>
+        <th>Unidades</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (!rows.length) { %>
+        <tr><td class="empty" colspan="6">No hay compras en esa región.</td></tr>
+      <% } %>
+      <% rows.forEach((row, index) => { %>
+        <tr>
+          <td><%= index + 1 %></td>
+          <td><%= row.nombre %></td>
+          <td><%= row.documento %></td>
+          <td><%= row.n_compras %></td>
+          <td><%= row.producto_top ?? '—' %></td>
+          <td><%= row.unidades ?? '—' %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>

@@ -1,0 +1,42 @@
+<% const current = formValue(value, column); %>
+
+<label class="field <%= column.type === 'textarea' ? 'wide' : '' %>">
+  <span class="field-label">
+    <%= column.label %><% if (column.required) { %> *<% } %>
+  </span>
+
+  <% if (column.type === 'select') { %>
+    <select name="<%= name %>" <%= column.required ? 'required' : '' %>>
+      <% if (!column.required) { %><option value="">—</option><% } %>
+      <% column.options.forEach((option) => { %>
+        <option value="<%= option.value %>" <%= current === String(option.value) ? 'selected' : '' %>>
+          <%= option.label %>
+        </option>
+      <% }) %>
+    </select>
+  <% } else if (column.type === 'fk') { %>
+    <select name="<%= name %>" <%= column.required ? 'required' : '' %>>
+      <% if (!column.required) { %><option value="">—</option><% } %>
+      <% (fkOptions[column.table] ?? []).forEach((option) => { %>
+        <option value="<%= option.id %>" <%= current === String(option.id) ? 'selected' : '' %>>
+          <%= option.label %> (#<%= option.id %>)
+        </option>
+      <% }) %>
+    </select>
+  <% } else if (column.type === 'boolean') { %>
+    <select name="<%= name %>">
+      <option value="true" <%= current === 'true' ? 'selected' : '' %>>Sí</option>
+      <option value="false" <%= current === 'false' ? 'selected' : '' %>>No</option>
+    </select>
+  <% } else if (column.type === 'textarea') { %>
+    <textarea name="<%= name %>" rows="3" <%= column.required ? 'required' : '' %>><%= current %></textarea>
+  <% } else { %>
+    <input
+      type="<%= column.type === 'datetime' ? 'datetime-local' : column.type %>"
+      name="<%= name %>"
+      value="<%= current %>"
+      <%= column.required ? 'required' : '' %>
+      <% if (column.type === 'number') { %>step="<%= column.step ?? 'any' %>"<% } %>
+    >
+  <% } %>
+</label>

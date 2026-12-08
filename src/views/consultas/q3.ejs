@@ -1,0 +1,36 @@
+<%- include('../partials/head') %>
+
+<p class="query-intro">
+  <strong>Q3.</strong> Horarios semanales de los empleados y ranking según la cantidad de
+  facturas que emitieron. El ranking usa <code>RANK() OVER (ORDER BY COUNT(*) DESC)</code>.
+</p>
+
+<div class="card table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Puesto</th>
+        <th>Empleado</th>
+        <th>Sucursal</th>
+        <th>Horario</th>
+        <th>Facturas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (!rows.length) { %>
+        <tr><td class="empty" colspan="5">No hay empleados registrados.</td></tr>
+      <% } %>
+      <% rows.forEach((row) => { %>
+        <tr>
+          <td><%= row.puesto ?? '—' %></td>
+          <td><%= row.empleado %></td>
+          <td><%= row.sucursal %></td>
+          <td><%= row.horario ?? '—' %></td>
+          <td><%= row.facturas %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>

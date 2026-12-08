@@ -1,0 +1,101 @@
+<%- include('partials/head') %>
+
+<div class="stats" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
+  <div class="card stat">
+    <div class="label">Sucursales</div>
+    <div class="value"><%= counts.sucursales %></div>
+    <div class="hint">Activas en la cadena</div>
+  </div>
+  <div class="card stat">
+    <div class="label">Clientes</div>
+    <div class="value"><%= counts.clientes %></div>
+    <div class="hint">Naturales y jurídicos</div>
+  </div>
+  <div class="card stat">
+    <div class="label">Empleados</div>
+    <div class="value"><%= counts.empleados %></div>
+    <div class="hint">Activos</div>
+  </div>
+  <div class="card stat">
+    <div class="label">Productos</div>
+    <div class="value"><%= counts.productos %></div>
+    <div class="hint">Activos en catálogo</div>
+  </div>
+  <div class="card stat">
+    <div class="label">Facturas</div>
+    <div class="value"><%= counts.facturas %></div>
+    <div class="hint">Emitidas</div>
+  </div>
+  <div class="card stat">
+    <div class="label">Ventas</div>
+    <div class="value" style="font-size:22px"><%= formatNumber(counts.ventas) %></div>
+    <div class="hint">Acumulado histórico</div>
+  </div>
+</div>
+
+<div class="card table-wrap" style="margin-bottom: 16px">
+  <div class="card-pad" style="border-bottom: 1px solid var(--line)">
+    <strong>Reposición pendiente</strong>
+    <span class="muted">— productos por debajo del stock mínimo</span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Sucursal</th>
+        <th>Producto</th>
+        <th>Stock</th>
+        <th>Mínimo</th>
+        <th>Faltante</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (!lowStock.length) { %>
+        <tr><td class="empty" colspan="5">Todo el inventario está por encima del mínimo.</td></tr>
+      <% } %>
+      <% lowStock.forEach((row) => { %>
+        <tr>
+          <td><%= row.sucursal %></td>
+          <td><%= row.producto %></td>
+          <td><%= row.stock_actual %></td>
+          <td><%= row.stock_minimo %></td>
+          <td><span class="pill warn"><%= row.stock_minimo - row.stock_actual %></span></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<div class="card table-wrap">
+  <div class="card-pad" style="border-bottom: 1px solid var(--line)">
+    <strong>Últimas facturas</strong>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Número</th>
+        <th>Fecha</th>
+        <th>Sucursal</th>
+        <th>Cliente</th>
+        <th>Total</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (!lastInvoices.length) { %>
+        <tr><td class="empty" colspan="6">Todavía no hay ventas.</td></tr>
+      <% } %>
+      <% lastInvoices.forEach((row) => { %>
+        <tr>
+          <td><%= row.numero %></td>
+          <td><%= formatDateTime(row.fecha) %></td>
+          <td><%= row.sucursal %></td>
+          <td><%= row.cliente %></td>
+          <td><%= formatNumber(row.total) %></td>
+          <td><a class="btn small" href="/ventas/<%= row.id %>">Ver</a></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('partials/foot') %>

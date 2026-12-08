@@ -1,0 +1,31 @@
+<%- include('../partials/head') %>
+
+<p class="query-intro">
+  Las cuatro consultas del enunciado, ejecutadas contra la base alojada. Cada pantalla
+  tiene su filtro y muestra el SQL resuelto con datos reales.
+</p>
+
+<div class="stats">
+  <a class="card stat" href="/consultas/q1">
+    <div class="label">Q1</div>
+    <div class="value" style="font-size:18px">Clientes por región</div>
+    <div class="hint">Con su producto más comprado</div>
+  </a>
+  <a class="card stat" href="/consultas/q2">
+    <div class="label">Q2</div>
+    <div class="value" style="font-size:18px">Inventario</div>
+    <div class="hint">Stock y alertas por sucursal</div>
+  </a>
+  <a class="card stat" href="/consultas/q3">
+    <div class="label">Q3</div>
+    <div class="value" style="font-size:18px">Horarios y ranking</div>
+    <div class="hint">Empleados por facturas emitidas</div>
+  </a>
+  <a class="card stat" href="/consultas/q4">
+    <div class="label">Q4</div>
+    <div class="value" style="font-size:18px">Ranking de sucursales</div>
+    <div class="hint">Ventas acumuladas</div>
+  </a>
+</div>
+
+<%- include('../partials/foot') %>

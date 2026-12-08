@@ -1,0 +1,89 @@
+<%- include('../partials/head') %>
+
+<p class="query-intro">
+  Registro append-only de todos los cambios. Cada fila guarda la fila completa antes y
+  después en JSONB. Se muestran los últimos 200 registros.
+</p>
+
+<form method="get" class="query-head">
+  <label class="field">
+    <span class="field-label">Tabla</span>
+    <select name="tabla">
+      <option value="">Todas</option>
+      <% tablas.forEach((tabla) => { %>
+        <option value="<%= tabla %>" <%= filtros.tabla === tabla ? 'selected' : '' %>><%= tabla %></option>
+      <% }) %>
+    </select>
+  </label>
+
+  <label class="field">
+    <span class="field-label">Operación</span>
+    <select name="operacion">
+      <option value="">Todas</option>
+      <% ['INSERT', 'UPDATE', 'DELETE'].forEach((operacion) => { %>
+        <option value="<%= operacion %>" <%= filtros.operacion === operacion ? 'selected' : '' %>><%= operacion %></option>
+      <% }) %>
+    </select>
+  </label>
+
+  <label class="field">
+    <span class="field-label">Desde</span>
+    <input type="date" name="desde" value="<%= filtros.desde %>">
+  </label>
+
+  <label class="field">
+    <span class="field-label">Hasta</span>
+    <input type="date" name="hasta" value="<%= filtros.hasta %>">
+  </label>
+
+  <button class="btn" type="submit">Filtrar</button>
+  <a class="btn" href="/auditoria">Limpiar</a>
+</form>
+
+<div class="card table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Fecha</th>
+        <th>Tabla</th>
+        <th>Operación</th>
+        <th>Registro</th>
+        <th>Usuario</th>
+        <th>Detalle</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (!rows.length) { %>
+        <tr><td class="empty" colspan="7">No hay registros con esos filtros.</td></tr>
+      <% } %>
+      <% rows.forEach((row) => { %>
+        <tr>
+          <td><%= row.id %></td>
+          <td><%= formatDateTime(row.registrado_en) %></td>
+          <td><%= row.tabla %></td>
+          <td><span class="pill"><%= row.operacion %></span></td>
+          <td><%= row.id_registro ?? '—' %></td>
+          <td><%= row.usuario %></td>
+          <td>
+            <% if (row.datos_antes) { %>
+              <details>
+                <summary>Antes</summary>
+                <pre class="json"><%= JSON.stringify(row.datos_antes, null, 2) %></pre>
+              </details>
+            <% } %>
+            <% if (row.datos_despues) { %>
+              <details>
+                <summary>Después</summary>
+                <pre class="json"><%= JSON.stringify(row.datos_despues, null, 2) %></pre>
+              </details>
+            <% } %>
+            <% if (!row.datos_antes && !row.datos_despues) { %>—<% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>

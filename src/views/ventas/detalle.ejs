@@ -1,0 +1,76 @@
+<%- include('../partials/head') %>
+
+<% const { header, lines, payments } = sale; %>
+
+<div class="stats" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
+  <div class="card stat">
+    <div class="label">Subtotal</div>
+    <div class="value"><%= formatNumber(header.subtotal) %></div>
+  </div>
+  <div class="card stat">
+    <div class="label">IVA</div>
+    <div class="value"><%= formatNumber(header.impuesto) %></div>
+  </div>
+  <div class="card stat">
+    <div class="label">Total</div>
+    <div class="value"><%= formatNumber(header.total) %></div>
+  </div>
+</div>
+
+<div class="card card-pad" style="margin-bottom: 16px">
+  <p style="margin: 0 0 6px"><strong>Factura <%= header.numero %></strong> · <%= formatDateTime(header.fecha) %></p>
+  <p class="muted" style="margin: 0">
+    <%= header.sucursal_codigo %> · <%= header.sucursal %> ·
+    Cliente: <%= header.cliente %> (<%= header.cliente_documento %>) ·
+    Facturó: <%= header.empleado %>
+  </p>
+</div>
+
+<div class="card table-wrap" style="margin-bottom: 16px">
+  <table>
+    <thead>
+      <tr>
+        <th>Línea</th>
+        <th>Producto</th>
+        <th>Cantidad</th>
+        <th>Precio</th>
+        <th>Descuento</th>
+        <th>IVA</th>
+        <th>Subtotal</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% lines.forEach((line) => { %>
+        <tr>
+          <td><%= line.linea %></td>
+          <td><%= line.nombre %></td>
+          <td><%= line.cantidad %></td>
+          <td><%= formatNumber(line.precio_unitario) %></td>
+          <td><%= formatNumber(line.descuento) %></td>
+          <td><%= formatNumber(line.tasa_impuesto) %>%</td>
+          <td><%= formatNumber(line.subtotal) %></td>
+          <td><%= formatNumber(line.monto_con_impuesto) %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<div class="card card-pad">
+  <p style="margin: 0 0 8px"><strong>Pagos</strong></p>
+  <% payments.forEach((payment) => { %>
+    <p class="muted" style="margin: 0 0 4px">
+      <%= payment.metodo %> · <%= formatNumber(payment.monto) %> ·
+      <%= formatDateTime(payment.fecha) %>
+      <% if (payment.referencia) { %> · Ref. <%= payment.referencia %><% } %>
+    </p>
+  <% }) %>
+</div>
+
+<div style="margin-top: 16px; display: flex; gap: 8px">
+  <a class="btn primary" href="/ventas/nueva">+ Nueva venta</a>
+  <a class="btn" href="/factura">Ver facturas</a>
+</div>
+
+<%- include('../partials/foot') %>

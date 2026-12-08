@@ -1,0 +1,42 @@
+<%- include('../partials/head') %>
+
+<p class="query-intro">
+  <strong>Q4.</strong> Ranking de sucursales por ventas acumuladas, con su información de
+  ubicación y la cantidad de facturas emitidas.
+</p>
+
+<div class="card table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Puesto</th>
+        <th>Código</th>
+        <th>Sucursal</th>
+        <th>Municipio</th>
+        <th>Estado</th>
+        <th>Región</th>
+        <th>Facturas</th>
+        <th>Ventas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (!rows.length) { %>
+        <tr><td class="empty" colspan="8">No hay ventas registradas.</td></tr>
+      <% } %>
+      <% rows.forEach((row) => { %>
+        <tr>
+          <td><%= row.puesto %></td>
+          <td><%= row.codigo %></td>
+          <td><%= row.nombre %></td>
+          <td><%= row.municipio %></td>
+          <td><%= row.estado %></td>
+          <td><%= row.region %></td>
+          <td><%= row.n_facturas %></td>
+          <td><%= formatNumber(row.ventas) %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>
