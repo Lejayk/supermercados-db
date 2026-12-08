@@ -17,6 +17,9 @@ import {
 } from './lib/format.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const dbHost = process.env.DATABASE_URL
+  ? new URL(process.env.DATABASE_URL).host
+  : 'sin DATABASE_URL';
 const app = express();
 
 app.set('view engine', 'ejs');
@@ -44,7 +47,7 @@ app.locals.formatNumber = formatNumber;
 app.get('/health', async (req, res) => {
   try {
     await query('SELECT 1');
-    res.json({ ok: true });
+    res.json({ ok: true, dbHost });
   } catch (error) {
     res.status(500).json({ ok: false, error: error.message });
   }
@@ -126,8 +129,5 @@ app.use((error, req, res, next) => {
 
 const port = Number(process.env.PORT ?? 3000);
 app.listen(port, () => {
-  const host = process.env.DATABASE_URL
-    ? new URL(process.env.DATABASE_URL).host
-    : 'sin DATABASE_URL';
-  console.log(`Servidor en http://localhost:${port} · Base: ${host}`);
+  console.log(`Servidor en http://localhost:${port} · Base: ${dbHost}`);
 });
