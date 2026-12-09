@@ -11,6 +11,15 @@ export function pgErrorMessage(error) {
   if (error instanceof crud.ValidationError) return error.message;
 
   if (error.code === '23505') return 'Ya existe un registro con ese valor único.';
+  if (error.code === '23001') {
+    if (error.constraint === 'factura_detalle_id_producto_fkey') {
+      return 'No se puede borrar el producto: tiene ventas registradas. Cambiá "Activo" a No para archivarlo.';
+    }
+    if (String(error.constraint ?? '').startsWith('movimiento_inventario')) {
+      return 'No se puede borrar: tiene movimientos de inventario. Archivalo en lugar de borrarlo.';
+    }
+    return 'No se puede borrar: el registro está en uso por otros datos. Archivalo en lugar de borrarlo.';
+  }
   if (error.code === '23503') {
     return 'El registro referencia un dato que no existe o que está en uso.';
   }
